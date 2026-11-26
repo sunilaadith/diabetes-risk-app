@@ -109,9 +109,9 @@ model, meta, inference_exp_id = load_artifacts()
 st.title('🩺 Diabetes Risk Estimator')
 st.warning(
     '⚠️ **This is a risk estimate from a statistical model — not a medical '
-    'diagnosis.** The model has a recall of ~0.58, meaning it misses about '
-    '40% of true positive cases. Always consult a qualified healthcare '
-    'professional about any health concerns.'
+    'diagnosis.** The model has a recall of ~0.80 (at the tuned screening '
+    'threshold), meaning it misses about 20% of true positive cases. '
+    'Always consult a qualified healthcare professional.'
 )
 
 
@@ -164,7 +164,8 @@ if st.button('Predict diabetes risk', type='primary'):
         )
 
     prob = float(model.predict_proba(cleaned_df)[0, 1])
-    pred = int(model.predict(cleaned_df)[0])
+    DECISION_THRESHOLD = 0.30   # tuned via src/threshold_sweep.py for screening use case
+    pred = int(prob >= DECISION_THRESHOLD)
 
     if prob < 0.30:
         band, level = 'Low', 'success'
@@ -189,8 +190,8 @@ if st.button('Predict diabetes risk', type='primary'):
                    'Please consult a healthcare professional.',
     }[level]
     getattr(st, level)(message)
-    st.caption(f'Binary classification at threshold 0.5: '
-               f'{"diabetes" if pred == 1 else "no diabetes"}')
+    st.caption(f'Binary classification at threshold {DECISION_THRESHOLD:.2f}: '
+           f'{"diabetes" if pred == 1 else "no diabetes"}')
 
     # ----- Persist to SQLite -----
     model_version_str = f'{REGISTERED_MODEL}@v{meta["version"]}'

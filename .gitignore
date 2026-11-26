@@ -27,6 +27,7 @@ htmlcov/
 mlflow.db
 mlflow.db-wal
 mlflow.db-shm
+mlflow.db-journal
 mlruns/
 
 # ---------- Local model artifacts (registry is source of truth) ----------
@@ -37,6 +38,7 @@ models/model_meta.json
 data/predictions.db
 data/predictions.db-wal
 data/predictions.db-shm
+data/predictions.db-journal
 
 # ---------- Streamlit ----------
 .streamlit/
@@ -46,10 +48,12 @@ data/predictions.db-shm
 .env.*
 !.env.example
 
-# ---------- IDE / OS ----------
+# ---------- IDE / OS / Temp ----------
 .vscode/
 .idea/
 *.swp
+*~
+*.tmp
 .DS_Store
 Thumbs.db
 

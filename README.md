@@ -119,12 +119,12 @@ streamlit run app/app.py
 ### 5. Run the app (Docker)
 
 ```bash
-docker build -t diabetes-risk-app:0.2.0 .
+docker build -t diabetes-risk-app:0.3.0 .
 docker run --rm -p 8501:8501 \
   -v "$(pwd)/data:/app/data" \
   -v "$(pwd)/mlflow.db:/app/mlflow.db" \
   -v "$(pwd)/mlruns:$(pwd)/mlruns" \
-  diabetes-risk-app:0.2.0
+  diabetes-risk-app:0.3.0
 ```
 
 ### 6. Run the tests
@@ -151,6 +151,30 @@ Tree based on:
 
 The Decision Tree's higher recall on a single holdout split was judged to
 be a lucky draw, not corroborated by 5-fold CV.
+
+---
+
+## Threshold Optimization
+
+The default classification threshold (0.5) yielded a recall of 0.575, meaning the model 
+missed ~42% of positive cases. For a **screening** application, this is unacceptable — 
+the cost of a false negative (missing a sick patient) is much higher than a false positive 
+(an unnecessary follow-up test).
+
+To optimize for this use case, we ran an MLflow-tracked threshold sweep (`src/threshold_sweep.py`). 
+By moving the decision threshold from **0.50 to 0.30**, we improved the model's operating 
+characteristics without any retraining:
+
+| Threshold | Recall | Precision | F1 | Accuracy |
+| :--- | :--- | :--- | :--- | :--- |
+| 0.50 (Default) | 0.500 | 0.600 | 0.545 | 0.708 |
+| **0.30 (Deployed)** | **0.796** | **0.597** | **0.683** | **0.740** |
+
+Moving to 0.30 increased recall by ~60% relative (catching 30 more patients out of 100) 
+while actually *improving* accuracy and F1. The precision trade-off was minimal. 
+Lower thresholds (e.g., 0.20) push recall higher but lead to diminishing F1 returns 
+and too many false alarms. The full trade-off curve is logged in the 
+`diabetes-threshold` MLflow experiment.
 
 ---
 
