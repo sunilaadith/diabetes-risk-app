@@ -13,6 +13,11 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
+FEATURES_ORDER = [
+    'Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness',
+    'Insulin', 'BMI', 'DiabetesPedigreeFunction', 'Age',
+]
+
 # Column names for the raw CSV (which has no header row).
 COLUMNS = [
     'Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness',
@@ -36,6 +41,17 @@ def build_preprocessor() -> Pipeline:
         ('imputer', SimpleImputer(strategy='median')),
         ('scaler', StandardScaler()),
     ])
+
+def clean_invalid_zeros(df: pd.DataFrame) -> pd.DataFrame:
+    """Replace physiologically-invalid zeros with NaN (same rule as training).
+
+    At training time `load_and_clean` does this on the CSV. At inference
+    time the app must do the *identical* transformation, otherwise the
+    model sees inputs it never saw during training.
+    """
+    df = df.copy()
+    df[INVALID_ZERO_COLS] = df[INVALID_ZERO_COLS].replace(0, np.nan)
+    return df
 
 
 # ---- Self-test: run `python src/preprocess.py` to verify ----

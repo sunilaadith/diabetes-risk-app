@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Git
+.git/
+.gitignore
+
+# MLflow (added in Step 8)
+mlruns/
+
+# Streamlit cache
+.streamlit/
+
+# Local database — mount via volume instead, don't bake into image
+data/predictions.db
+data/predictions.db-wal
+data/predictions.db-shm
+
+# Raw data — only needed for training, not inference
+data/*.csv
+
+# Tests + notebooks
+tests/
+notebooks/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

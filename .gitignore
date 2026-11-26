@@ -1,32 +1,60 @@
-# Python
+# ---------- Python ----------
 __pycache__/
 *.py[cod]
-*.egg-info/
-dist/
+*.so
+.Python
 build/
-*.egg
+dist/
+*.egg-info/
+.eggs/
 
-# Virtual Environment
+# ---------- Virtual environments ----------
 venv/
+.venv/
 env/
-*.env
+ENV/
 
-# ML specific
-models/*.pkl
+# ---------- Testing / coverage ----------
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- MLflow ----------
+mlflow.db
+mlflow.db-wal
+mlflow.db-shm
 mlruns/
-*.db
-*.sqlite3
 
-# IDE
+# ---------- Local model artifacts (registry is source of truth) ----------
+models/*.pkl
+models/model_meta.json
+
+# ---------- Runtime data ----------
+data/predictions.db
+data/predictions.db-wal
+data/predictions.db-shm
+
+# ---------- Streamlit ----------
+.streamlit/
+
+# ---------- Secrets / env ----------
+.env
+.env.*
+!.env.example
+
+# ---------- IDE / OS ----------
 .vscode/
 .idea/
-
-# OS
+*.swp
 .DS_Store
 Thumbs.db
 
-# Data (optional - if dataset is large)
-# data/*.csv
-
-# Jupyter
+# ---------- Notebooks ----------
 .ipynb_checkpoints/
+
+# ---------- Logs ----------
+*.log

@@ -10,3 +10,5 @@ plotly>=5.18.0
 SQLAlchemy>=2.0.23
 pytest>=7.4.3
 jupyter>=1.0.0
+mlflow>=2.9,<3
+sqlalchemy>=2.0,<2.1
