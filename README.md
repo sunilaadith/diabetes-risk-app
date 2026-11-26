@@ -3,10 +3,10 @@
 End-to-end MLOps demo on the Pima Indians Diabetes dataset: train, evaluate,
 version, deploy, and monitor a diabetes risk classifier.
 
-> ⚠️ **This is a risk estimate from a statistical model, not a medical diagnosis.**
-> The deployed model has a cross-validated recall of ~0.58, meaning it misses
-> about 40% of true positive cases. Outputs are for educational and
-> demonstration purposes only and must not be used for clinical decisions.
+> ⚠️ **This is a risk estimate from a statistical model, not a medical diagnosis.
+At the deployed screening threshold (0.30), the model achieves a recall of ~0.80,
+meaning it catches about 80% of true positive cases (and misses 20%).
+Outputs are for educational and demonstration purposes only and must not be used for clinical decisions.
 
 ---
 
